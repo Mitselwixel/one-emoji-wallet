@@ -52,7 +52,10 @@ def self_check(entry: str) -> None:
 def main() -> int:
     self_check(ENTRY)
 
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    # An empty MAKEFUN_OUTPUT_DIR (e.g. exported but unset in a harness)
+    # would silently resolve to a relative "entry.txt" in the cwd, so
+    # treat blank the same as unset and fall back to the default.
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
 
     out_path = os.path.join(output_dir, OUTPUT_FILENAME)
